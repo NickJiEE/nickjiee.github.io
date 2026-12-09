@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,226 +10,228 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<script src="js/site.js" defer>
-</script>
+<style>
+  /* Page-specific rules. Consider moving these into css/style.css. */
+  .project-body .section-title { margin-top: 1.5rem; }
+  .project-body .spec-list { margin: 0.5rem 0 1rem 1.2rem; line-height: 2; }
+</style>
+<script src="js/site.js" defer></script>
 <noscript><style>.menu-toggle{display:none!important}.nav{height:auto;min-height:90px;flex-wrap:wrap;gap:15px;padding-block:15px}.nav-links{display:flex;position:static;flex-direction:row;flex-wrap:wrap;padding:0;border:0}</style></noscript>
 </head>
-<body><a class="skip-link" href="#main">Skip to content</a>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<nav class="nav shell" aria-label="Main navigation"><a class="brand" href="main.html" aria-label="Nick Ji home">N<span class="brand-dot">.</span>J<span class="brand-name">NICK JI</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu <span>+</span></button>
-<div class="nav-links" id="nav-links"><a href="main.html">Home</a><a href="projects.html" aria-current="page">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a>
-</div>
-</nav>
-<div class="project-return"><div class="shell"><a class="back-link" href="projects.html">← All work</a></div></div>
+  <nav class="nav shell" aria-label="Main navigation">
+    <a class="brand" href="main.html" aria-label="Nick Ji home">N<span class="brand-dot">.</span>J<span class="brand-name">NICK JI</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu <span>+</span></button>
+    <div class="nav-links" id="nav-links">
+      <a href="main.html">Home</a>
+      <a href="projects.html" aria-current="page">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+  <div class="project-return"><div class="shell"><a class="back-link" href="projects.html">← All work</a></div></div>
 </header>
 <main id="main">
-<section class="project-hero shell">
-<p class="eyebrow">Mixed-signal IC / PROJECT NOTES</p>
-<h1>3-Level Buck Converter</h1>
-<p>A single-phase flying-capacitor 3-level buck converter in TSMC 65nm featuring analog PWM feedback regulation, floating gate drivers, and active capacitor balancing, achieving 84% simulated efficiency at 80 MHz.</p>
-</section>
-<article class="project-body shell">
+  <section class="project-hero shell">
+    <p class="eyebrow">Mixed-signal IC / PROJECT NOTES</p>
+    <h1>3-Level Buck Converter</h1>
+    <p>A single-phase flying-capacitor 3-level buck converter in TSMC 65nm featuring analog PWM feedback regulation, floating gate drivers, and active capacitor balancing, achieving 84% simulated efficiency at 80 MHz.</p>
+  </section>
+  <article class="project-body shell">
 
     <p>
-        This project involved the transistor-level design, optimization, and system-level
-        verification of a <strong>single-phase flying-capacitor 3-level buck converter
-        in TSMC 65nm</strong> using Cadence Virtuoso. Developed as part of a graduate-level
-        PMIC design project at UC San Diego, the converter integrates practical power
-        switches, analog PWM feedback regulation, level shifters, gate drivers,
-        deadtime control, and active flying-capacitor balancing.
+      This project covered the transistor-level design, optimization, and
+      verification of a <strong>single-phase flying-capacitor 3-level buck
+      converter in TSMC 65nm</strong> using Cadence Virtuoso. It was completed
+      by a team of three for a graduate-level PMIC design course (ECE 263) at
+      UC San Diego. The converter integrates power switches, analog PWM feedback
+      regulation, level shifters, gate drivers, deadtime control, and active
+      flying-capacitor balancing.
     </p>
     <p>
-        My primary responsibilities included <strong>project management, gate-driver
-        and level-shifter design, deadtime control modification, schematic hierarchy
-        development, top-level integration, and PVT verification</strong>.
-    </p>
-
-    <div class="modal-image-container">
-        <img src="assets/images/3-Level Buck Converter/top_level.png" alt="3-Level Buck Converter Top-Level Schematic" loading="lazy">
-    </div>
-
-    <h3 style="margin-top: 1.5rem;">System Architecture &amp; Power Stage</h3>
-    <p>
-        Unlike a conventional two-level buck converter, the flying-capacitor topology
-        introduces an intermediate switching voltage near V<sub>IN</sub>/2.
-        This reduces the voltage swing at the switching node, allowing lower inductor
-        current ripple and smaller passive components while reducing voltage stress
-        across individual power switches under balanced operation.
-    </p>
-    <p>
-        The converter operates at a switching frequency of <strong>80 MHz</strong>,
-        converting a nominal 2 V input to a regulated 0.8 V output.
-        The power stage and passive components were selected through numerical
-        optimization to balance efficiency and estimated component area.
-        Closed-loop analog PWM regulation maintains the output voltage, while
-        active capacitor balancing maintains the flying-capacitor voltage near
-        its intended operating point.
+      My primary responsibilities were <strong>project management, gate-driver
+      and level-shifter design, deadtime control modification, schematic
+      hierarchy development, and top-level and PVT verification</strong>.
     </p>
 
     <div class="modal-image-container">
-        <img src="assets/images/3-Level Buck Converter/system_architecture.png" alt="3-Level Buck Converter System Architecture" loading="lazy">
+      <img src="assets/images/3-Level Buck Converter/top_level.png" alt="3-Level Buck Converter Top-Level Schematic" loading="lazy">
     </div>
 
-    <h3 style="margin-top: 1.5rem;">Floating Gate-Driver Design</h3>
+    <h2 class="section-title">System Architecture &amp; Power Stage</h2>
     <p>
-        Four dedicated gate-driver paths were designed to drive the large capacitive
-        loads of the power MOSFETs. Each path uses a <strong>multi-stage tapered
-        CMOS inverter chain</strong>, with transistor sizing and stage count
-        optimized to balance propagation delay, rise and fall times,
-        and driver power consumption.
+      Unlike a conventional two-level buck converter, the flying-capacitor topology
+      introduces an intermediate switching voltage near V<sub>IN</sub>/2.
+      This reduces the voltage swing at the switching node, allowing lower inductor
+      current ripple and smaller passive components while reducing voltage stress
+      across individual power switches under balanced operation.
     </p>
     <p>
-        The middle power switches require floating gate drivers because their
-        source voltages change dynamically with the flying-capacitor common-mode
-        voltage. The driver chains are powered directly by the flying-capacitor
-        terminals, allowing the gate voltages to operate within the appropriate
-        floating voltage domain.
-    </p>
-    <p>
-        Iterative transistor sizing and transient characterization were performed
-        to minimize timing mismatch between complementary switching paths.
-        The final gate-driver circuitry consumes approximately
-        <strong>13.44 mW</strong> under the reported nominal operating condition.
+      The converter switches at <strong>80 MHz</strong> and converts a nominal
+      2 V input to a regulated 0.8 V output. The power stage and passive
+      components were selected through numerical optimization to balance
+      efficiency and estimated component area. Closed-loop analog PWM regulation
+      holds the output voltage, while active balancing keeps the flying-capacitor
+      voltage near V<sub>IN</sub>/2.
     </p>
 
     <div class="modal-image-container">
-        <img src="assets/images/3-Level Buck Converter/gate_driver.png" alt="Floating Gate-Driver Architecture" loading="lazy">
+      <img src="assets/images/3-Level Buck Converter/system_architecture.png" alt="3-Level Buck Converter System Architecture" loading="lazy">
     </div>
 
-    <h3 style="margin-top: 1.5rem;">Level-Shifter Design</h3>
+    <h2 class="section-title">Floating Gate-Driver Design</h2>
     <p>
-        Custom level-shifting circuitry was developed to translate ground-referenced
-        0–1 V control signals into the elevated 1–2 V voltage domain.
-        The translated signals are used by the upper and floating gate-driver
-        paths to establish appropriate gate-source voltages for the power switches.
+      Four dedicated gate-driver paths were designed to drive the large capacitive
+      loads of the power MOSFETs. Each path uses a <strong>multi-stage tapered
+      CMOS inverter chain</strong>, with transistor sizing and stage count
+      optimized to balance propagation delay, rise and fall times,
+      and driver power consumption.
     </p>
     <p>
-        Transistor sizing and circuit topology were refined through iterative
-        transient simulations, with particular attention to propagation delay,
-        switching symmetry, power consumption, and device voltage stress.
-        The characterized level shifter achieves approximately
-        <strong>146 ps propagation delay</strong> in both switching directions
-        while consuming <strong>3.923 μW</strong> under its reported
-        characterization conditions.
+      The middle power switches require floating gate drivers because their
+      source voltages move with the flying-capacitor common-mode voltage.
+      These driver chains are powered directly from the flying-capacitor
+      terminals, so the gate voltages track the moving source voltage.
+    </p>
+    <p>
+      Iterative transistor sizing and transient characterization were used
+      to minimize timing mismatch between complementary switching paths.
+      At the nominal operating point (V<sub>IN</sub> = 2 V, V<sub>OUT</sub> = 0.8 V,
+      1 A load), the gate drivers consume approximately <strong>13.44 mW</strong>.
     </p>
 
     <div class="modal-image-container">
-        <img src="assets/images/3-Level Buck Converter/level_shifter.png" alt="Level-Shifter Schematic" loading="lazy">
+      <img src="assets/images/3-Level Buck Converter/gate_driver.png" alt="Floating Gate-Driver Architecture" loading="lazy">
     </div>
 
-    <h3 style="margin-top: 1.5rem;">Deadtime Control &amp; Shoot-Through Mitigation</h3>
+    <h2 class="section-title">Level-Shifter Design</h2>
     <p>
-        The complementary deadtime generator was modified and tuned to account
-        for propagation delays introduced by the level shifters and gate drivers.
-        Deadtime was characterized directly at the power MOSFETs using the
-        50% crossings of their source-referenced gate voltages
-        V<sub>GS</sub>, rather than relying solely on the digital control signals.
+      A custom level shifter translates ground-referenced 0–1 V control signals
+      into the 1–2 V domain used by the upper and floating gate-driver paths,
+      establishing the correct gate-source voltages for the power switches.
     </p>
     <p>
-        During system integration, unwanted conduction between the middle power
-        switches was observed during flying-capacitor common-mode transitions.
-        Multiple approaches were investigated, including gate-driver resizing,
-        asymmetric turn-on delays, and experimental gate-to-source clamping.
-        Although clamping suppressed current spikes, it introduced additional
-        power losses.
-    </p>
-    <p>
-        The issue was ultimately addressed through a collaborative architectural
-        simplification that eliminated two supply-selection multiplexers from
-        the floating gate-driver circuitry. The final design achieves positive
-        midpoint-measured deadtime across all four complementary switching
-        transitions, ranging from approximately <strong>63 to 87 ps</strong>.
+      Transistor sizing and topology were refined through iterative transient
+      simulation, focusing on propagation delay, switching symmetry, power
+      consumption, and device voltage stress. At 80 MHz with a 10 fF load and
+      nominal conditions (2 V, 27 °C), the level shifter achieves approximately
+      <strong>146 ps propagation delay</strong> in both switching directions
+      while consuming <strong>3.923 μW</strong>.
     </p>
 
     <div class="modal-image-container">
-        <img src="assets/images/3-Level Buck Converter/deadtime_transient.png" alt="Deadtime Verification Across All Four Power Switches" loading="lazy">
+      <img src="assets/images/3-Level Buck Converter/level_shifter.png" alt="Level-Shifter Schematic" loading="lazy">
     </div>
 
-    <h3 style="margin-top: 1.5rem;">Top-Level &amp; PVT Verification</h3>
+    <h2 class="section-title">Deadtime Control &amp; Shoot-Through Fix</h2>
     <p>
-        All functional blocks were integrated into a hierarchical top-level
-        schematic and verified using <strong>Cadence ADE L and Spectre</strong>.
-        System-level simulations evaluated closed-loop regulation, switching
-        behavior, power efficiency, output voltage ripple, and transient response.
+      The complementary deadtime generator was modified and tuned to account
+      for the propagation delays of the level shifters and gate drivers.
+      Deadtime was measured at the power MOSFETs themselves, using the
+      source-referenced V<sub>GS</sub> crossings (−0.5 V for PMOS and +0.5 V
+      for NMOS), rather than relying on the digital control signals.
     </p>
     <p>
-        The final nominal schematic-level simulation results include:
+      During integration, unwanted conduction between the middle power switches
+      caused current spikes of roughly <strong>20 A</strong> during
+      flying-capacitor common-mode transitions. Several approaches were
+      investigated, including gate-driver resizing, asymmetric turn-on delays,
+      and experimental gate-to-source clamping. Clamping suppressed the spikes
+      but added power losses.
+    </p>
+    <p>
+      The issue was resolved by a team architectural simplification that removed
+      two supply-selection multiplexers from the floating gate-driver circuitry.
+      The maximum switch current in the final design is <strong>2.27 A</strong>,
+      and measured deadtime is positive for all four complementary transitions,
+      ranging from approximately <strong>63 to 87 ps</strong>.
     </p>
 
-    <ul style="margin: 0.5rem 0 1rem 1.2rem; line-height: 2;">
-        <li><strong>Technology:</strong> TSMC 65nm CMOS</li>
-        <li><strong>Switching Frequency:</strong> 80 MHz</li>
-        <li><strong>Nominal Input Voltage:</strong> 2 V</li>
-        <li><strong>Nominal Output Voltage:</strong> 0.8 V</li>
-        <li><strong>Nominal Output Current:</strong> 1 A</li>
-        <li><strong>Simulated Efficiency:</strong> 84%</li>
-        <li><strong>Output Voltage Ripple:</strong> 6.09 mV</li>
-        <li><strong>Simulated FOM:</strong> 0.260 W·mm²</li>
-        <li><strong>Inductance:</strong> 3.33 nH</li>
-        <li><strong>Inductor DCR:</strong> 75.9 mΩ</li>
-        <li><strong>Output Capacitance:</strong> 30 nF</li>
+    <div class="modal-image-container">
+      <img src="assets/images/3-Level Buck Converter/deadtime_transient.png" alt="Deadtime Verification Across All Four Power Switches" loading="lazy">
+    </div>
+
+    <h2 class="section-title">Top-Level &amp; PVT Verification</h2>
+    <p>
+      All functional blocks were integrated into a hierarchical top-level
+      schematic and verified with <strong>Cadence ADE L and Spectre</strong>.
+      System-level simulations covered closed-loop regulation, switching
+      behavior, efficiency, output ripple, and transient response.
+    </p>
+    <p>
+      Nominal results (V<sub>IN</sub> = 2 V, V<sub>OUT</sub> = 0.8 V, 1 A load,
+      TT corner, 27 °C), from schematic-level simulation:
+    </p>
+
+    <ul class="spec-list">
+      <li><strong>Technology:</strong> TSMC 65nm CMOS</li>
+      <li><strong>Switching Frequency:</strong> 80 MHz</li>
+      <li><strong>Simulated Efficiency:</strong> 84%</li>
+      <li><strong>Output Voltage Ripple:</strong> 6.09 mV</li>
+      <li><strong>Simulated FOM:</strong> 0.260 W·mm² (based on estimated component area)</li>
+      <li><strong>Inductance:</strong> 3.33 nH</li>
+      <li><strong>Inductor DCR:</strong> 75.9 mΩ</li>
+      <li><strong>Output Capacitance:</strong> 30 nF</li>
     </ul>
 
     <div class="modal-image-container">
-        <img src="assets/images/3-Level Buck Converter/closed_loop_tt.png" alt="Nominal Closed-Loop Converter Simulation" loading="lazy">
+      <img src="assets/images/3-Level Buck Converter/closed_loop_tt.png" alt="Nominal Closed-Loop Converter Simulation" loading="lazy">
     </div>
 
     <p>
-        Process, voltage, and temperature (PVT) simulations were conducted to
-        evaluate the converter's functionality under non-nominal operating
-        conditions. The converter maintained functional operation across the
-        tested process corners, although efficiency at the SS and FF corners
-        fell slightly below the 80% design target.
+      The converter stayed functional at the TT, SS, and FF corners, although
+      efficiency at SS and FF (about 79.7%) fell slightly below the 80% target.
     </p>
     <p>
-        Load and line transient simulations were also performed to characterize
-        the closed-loop response to changes in output current and input voltage.
-        These simulations evaluated voltage regulation, recovery behavior,
-        and efficiency variation under dynamic operating conditions.
+      In load and line transient simulations, a 1.0 → 1.5 A load step produced
+      a 10.93 mV output deviation, and a 2.0 → 1.8 V input step produced
+      16.2 mV.
     </p>
 
     <div class="modal-image-container">
-        <img src="assets/images/3-Level Buck Converter/load_step_up.png" alt="Load Transient Response from 1 A to 1.5 A" loading="lazy">
+      <img src="assets/images/3-Level Buck Converter/load_step_up.png" alt="Load Transient Response from 1 A to 1.5 A" loading="lazy">
     </div>
 
-    <h3 style="margin-top: 1.5rem;">Project Management &amp; Design Methodology</h3>
+    <h2 class="section-title">Project Management &amp; Design Methodology</h2>
     <p>
-        In addition to circuit design, I coordinated the team's technical
-        development throughout the project, including literature research,
-        task distribution, progress tracking, and design review.
-        Relevant academic publications were investigated to guide topology
-        selection and practical circuit implementation.
+      Beyond circuit design, I coordinated the team's technical development:
+      literature research to guide topology selection, task distribution,
+      progress tracking, design review, and the progress reports and final
+      presentation.
     </p>
     <p>
-        I also developed reusable schematic symbols across the functional
-        blocks to establish a consistent hierarchical design structure,
-        facilitate system integration, and simplify top-level verification.
-        Technical documentation, progress reports, and final presentation
-        materials were coordinated throughout the development process.
+      I also built reusable schematic symbols across the functional blocks to
+      give the design a consistent hierarchy, which simplified integration and
+      top-level verification.
     </p>
     <p>
-        This project provided practical experience in <strong>PMIC system-level
-        co-design, floating voltage-domain management, transistor-level
-        optimization, mixed-signal verification, and technical project
-        coordination</strong>, emphasizing the importance of balancing
-        individual circuit performance against overall converter efficiency.
+      The main lesson was that blocks cannot be designed in isolation:
+      source-referenced gate voltages, timing co-design across the control and
+      power circuitry, and judging every local change against overall converter
+      efficiency all mattered.
     </p>
 
     <p>
-        For more details, check out the <a href="https://github.com/NickJiEE/3-Level-Buck-Converter" target="_blank" rel="noopener noreferrer">GitHub repository</a>!
+      For more details, check out the <a href="https://github.com/NickJiEE/3-Level-Buck-Converter" target="_blank" rel="noopener noreferrer">GitHub repository</a>!
     </p>
 
-</article>
-<section class="next-project shell">
-<p class="eyebrow">NEXT PROJECT</p><a href="project-8-bit-kogge-stone-adder.html">8-bit Kogge-Stone Adder ↗</a>
-</section>
-<dialog class="image-dialog"><button class="dialog-close" aria-label="Close enlarged image">Close ×</button><img alt="">
-</dialog>
+  </article>
+  <section class="next-project shell">
+    <p class="eyebrow">NEXT PROJECT</p>
+    <a href="project-8-bit-kogge-stone-adder.html">8-bit Kogge-Stone Adder ↗</a>
+  </section>
+  <dialog class="image-dialog"><button class="dialog-close" aria-label="Close enlarged image">Close ×</button><img alt=""></dialog>
 </main>
-<footer class="footer shell"><a class="footer-name" href="main.html">Nick Ji<span>Digital thinking. Physical implementation.</span></a>
-<div><a href="https://github.com/nickjiee" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/nick-ji/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="index.html">Replay intro ↗</a>
-</div>
-<p>© <span data-year>2026</span> Nick Ji · San Diego, CA</p>
+<footer class="footer shell">
+  <a class="footer-name" href="main.html">Nick Ji<span>Digital thinking. Physical implementation.</span></a>
+  <div>
+    <a href="https://github.com/nickjiee" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/nick-ji/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a href="index.html">Replay intro ↗</a>
+  </div>
+  <p>© <span data-year>2026</span> Nick Ji · San Diego, CA</p>
 </footer>
 </body>
 </html>
