@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9-bit Differential SAR ADC | Nick Ji</title>
-<meta name="description" content="A fully custom-layout 9-bit differential SAR ADC in TSMC 65nm with bootstrapped sampling switches, achieving 50.5 dB SNDR and 59.5 dB SFDR, taped out as part of a 6-group top chip.">
+<meta name="description" content="A fabricated 9-bit differential SAR ADC in TSMC 65nm, developed through an Apple-sponsored IC design project spanning custom layout, tape-out, PCB development, and post-silicon characterization at 8 MS/s.">
 <link rel="icon" href="assets/images/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,18 +24,23 @@
 </header>
 <main id="main">
 <section class="project-hero shell">
-<p class="eyebrow">Mixed-signal IC / PROJECT NOTES</p>
+<p class="eyebrow">Mixed-signal IC / SILICON CHARACTERIZATION</p>
 <h1>9-bit Differential SAR ADC</h1>
-<p>A fully custom-layout 9-bit differential SAR ADC in TSMC 65nm with bootstrapped sampling switches, achieving 50.5 dB SNDR and 59.5 dB SFDR, taped out as part of a 6-group top chip.</p>
+<p>A fabricated 9-bit differential SAR ADC in TSMC 65nm, developed through an Apple-sponsored IC design project spanning custom layout, tape-out, PCB development, and post-silicon characterization at 8 MS/s.</p>
 </section>
 <article class="project-body shell">
                             
                             <p>
-                                This project involved the full custom design, layout, and post-layout verification of a
-                                <strong>9-bit differential SAR ADC in TSMC 65nm</strong> using Cadence Virtuoso.
-                                Every analog core block was hand-laid from scratch: the comparator, bootstrapped
-                                sampling switches, inverters, skewed buffers, and RS latch, with careful attention to
-                                matching, noise isolation, and parasitic symmetry.
+                                Developed over two quarters (ECE 266A / ECE 266B) at UC San Diego, this Apple-sponsored project
+                                took a <strong>9-bit differential SAR ADC in TSMC 65nm</strong> from schematic design and custom
+                                layout to fabrication and laboratory characterization. The charge-redistribution architecture
+                                combines a bootstrapped sampling network, binary-weighted CDAC, dynamic comparator, and
+                                synthesized SAR controller. Following tape-out, my teammate and I worked on the evaluation hardware,
+                                packaging design, board assembly, and silicon measurements.
+                            </p>
+                            <p>
+                                <strong>Measured at 8 MS/s:</strong> 45.95 dB SNDR, 49.23 dBc SFDR,
+                                7.34-bit ENOB (2 kHz input), and 201.62 µW power consumption.
                             </p>
 
                             <div class="modal-image-container">
@@ -49,14 +54,13 @@
                                 with dummy devices back-annotated throughout to ensure every active device sees the same
                                 local environment. Guard rings isolate the sensitive analog nodes from digital switching noise.
                                 Monte Carlo mismatch simulation in <strong>ADE XL</strong> across different process corners confirmed
-                                a mean offset of <strong>&lt;3.2 mV (FF) and &lt;1.8 mV (SS)</strong>, well within the
-                                ±0.5 LSB target.
+                                mean offsets of <strong>&lt;3.2 mV (FF), &lt;1.8 mV (SS), and &lt;2.48 mV (TT)</strong>.
                             </p>
                             <p>
                                 The binary-weighted CDAC was generated with the help of SKILL scripts (LLM-assisted) for
                                 layout efficiency, surrounded by a full dummy capacitor ring. Iterative simulation-driven
-                                refinement brought all capacitor ratios to within <strong>&lt;±0.2%</strong> of their ideal
-                                binary-weighted values, critical for achieving monotonic code transitions.
+                                refinement reduced the ratio error to <strong>less than 0.2% in magnitude</strong> for all
+                                but one lower-bit capacitor.
                             </p>
 
                             <div class="modal-image-container">
@@ -81,8 +85,9 @@
 
                             <h3 style="margin-top: 1.5rem;">Digital Controller &amp; Layout Methodology</h3>
                             <p>
-                                The digital SAR controller was designed in <strong>VerilogA</strong> and taken through
-                                synthesis and place-and-route, with IO pin locations customized to minimize routing distance
+                                The digital SAR controller was designed in <strong>Verilog</strong> and taken through
+                                synthesis in <strong>Cadence Genus</strong> and place-and-route in <strong>Cadence Innovus</strong>,
+                                with IO pin locations customized to minimize routing distance
                                 to the analog blocks while keeping the overall controller footprint compact.
                                 Across all layouts, odd metal layers were routed vertically and even layers horizontally,
                                 digital signal traces were physically separated from analog to suppress crosstalk,
@@ -92,19 +97,19 @@
 
                             <h3 style="margin-top: 1.5rem;">Post-Layout Verification</h3>
                             <p>
-                                After full <strong>R+C+C<sub>c</sub> parasitic extraction</strong>, the ADC was simulated
-                                in ADE L for SNDR and SFDR. With metal fillers and DCAP cells in place, the final verified
-                                performance is:
+                                After full <strong>R+C+C<sub>c</sub> parasitic extraction</strong> using Calibre xRC, the ADC
+                                was simulated in ADE L with metal fillers and DCAP cells in place. The following are
+                                <strong>post-layout simulation results at TT, 1 V, and 27 °C</strong>:
                             </p>
                             <ul style="margin: 0.5rem 0 1rem 1.2rem; line-height: 2;">
                                 <li><strong>SNDR:</strong> 50.5 dB</li>
                                 <li><strong>SFDR:</strong> 59.5 dB</li>
                                 <li><strong>Power:</strong> 233.3 μW</li>
-                                <li><strong>Die Area:</strong> 399.2 × 341.5 μm</li>
+                                <li><strong>ADC Core Footprint:</strong> 399.2 × 341.5 μm</li>
                             </ul>
                             <p>
-                                ADE L was also used to validate comparator propagation delay across corners, and
-                                ADE XL Monte Carlo runs covered both device mismatch and full PVT corner sweeps.
+                                ADE XL Monte Carlo runs evaluated comparator offset and propagation delay, including
+                                device mismatch and process variation at FF, SS, and TT (100 iterations per corner).
                             </p>
 
                             <div class="modal-image-container">
@@ -115,15 +120,15 @@
                             <h3 style="margin-top: 1.5rem;">Top Chip Tape-Out</h3>
                             <p>
                                 The design was subsequently merged with five other groups' SAR ADCs into a
-                                <strong>6-ADC top-level tape-out chip</strong>. To support testability, a
-                                <strong>6-to-1 output MUX</strong> (VerilogA) was designed to select the 10-bit output
-                                from any of the six ADCs, along with a <strong>10-bit buffer array</strong> to restore
-                                signal strength along the long on-chip traces from ADC outputs to pads.
+                                <strong>6-ADC top-level tape-out chip</strong>. To support testability, I designed a
+                                <strong>6-to-1 output MUX</strong> (Verilog) to select nine data bits and the end-of-conversion
+                                (EOC) signal from any core, together with a <strong>10-signal buffer array</strong>
+                                to drive the long routes to the output pads.
                             </p>
                             <p>
                                 At the top level, the pad ring was modified to give each SAR ADC its own V<sub>DD</sub>
                                 domain while sharing a common VSS, and ESD protection was added to all exposed pads.
-                                Full <strong>DRC and LVS closure</strong> was achieved on the complete top chip —
+                                I also contributed to full-chip <strong>DRC and LVS closure</strong> —
                                 including density checks, antenna rule checks, and seal ring insertion to prevent
                                 fabrication edge defects.
                             </p>
@@ -133,9 +138,128 @@
                                 
                             </div>
 
+                            <h3 style="margin-top: 1.5rem;">PCB Development &amp; Chip-on-Board Packaging</h3>
                             <p>
-                                For more details, check out the <a href="https://github.com/NickJiEE/9-bit-SAR-ADC" target="_blank" rel="noopener noreferrer">GitHub repository</a>!
+                                The fabricated chip was evaluated on a modular platform designed in <strong>Altium Designer</strong>. A two-layer chip-on-board (COB) daughterboard connects the bare die to a four-layer evaluation motherboard. I developed a daughterboard and wire-bonding plan with a DVDD ring, VSS ground paddle and down bonds, local decoupling, and a die-orientation marker. My layout passed PCB DRC with no warnings or violations. The class selected Omar Cardoso’s daughterboard design for fabrication; my design was not manufactured.
                             </p>
+
+                            <div class="modal-image-container">
+                                <img src="assets/images/SAR ADC/my_daughterboard_pcb.png" alt="My two-layer COB daughterboard layout (not fabricated)." loading="lazy">
+                            </div>
+                            <p style="font-size: 0.85em; text-align: center; margin-top: 0.4rem;"><em>My two-layer COB daughterboard layout (not fabricated).</em></p>
+
+                            <div class="modal-image-container">
+                                <img src="assets/images/SAR ADC/my_daughterboard_wirebond.png" alt="My wire-bonding plan for the shared six-core ADC die." loading="lazy">
+                            </div>
+                            <p style="font-size: 0.85em; text-align: center; margin-top: 0.4rem;"><em>My wire-bonding plan for the shared six-core ADC die.</em></p>
+
+                            <div class="modal-image-container">
+                                <img src="assets/images/SAR ADC/fabricated_die_wirebonds.png" alt="Fabricated TSMC 65nm die with wire bonds, using the selected daughterboard design by Omar Cardoso." loading="lazy">
+                            </div>
+                            <p style="font-size: 0.85em; text-align: center; margin-top: 0.4rem;"><em>Fabricated TSMC 65nm die with wire bonds, using the selected daughterboard design by Omar Cardoso.</em></p>
+
+                            <h3 style="margin-top: 1.5rem;">Evaluation Motherboard &amp; Analog Front End</h3>
+                            <p>
+                                My teammate Zhiheng Zhang and I co-designed the four-layer evaluation motherboard, integrating a voltage follower, second-order Sallen-Key anti-aliasing filter, single-ended-to-differential converter, 1 V regulation, analog/digital ground regions, and buffered digital outputs with series termination. SMA connectors, headers, test points, and core-selection controls provide the interfaces for bench testing.
+                            </p>
+
+                            <div class="modal-image-container">
+                                <img src="assets/images/SAR ADC/motherboard_pcb.png" alt="Four-layer evaluation motherboard layout." loading="lazy">
+                            </div>
+                            <p style="font-size: 0.85em; text-align: center; margin-top: 0.4rem;"><em>Four-layer evaluation motherboard layout.</em></p>
+
+                            <p>
+                                My analog front-end contribution included <strong>LTspice AC simulation</strong> of the buffer, filter, and differential converter to guide component selection. The calculated cutoff was 937.8 kHz, compared with approximately <strong>934 kHz</strong> in simulation.
+                            </p>
+
+                            <div class="modal-image-container">
+                                <img src="assets/images/SAR ADC/filter_frequency_response.png" alt="Simulated analog front-end magnitude and phase response." loading="lazy">
+                            </div>
+                            <p style="font-size: 0.85em; text-align: center; margin-top: 0.4rem;"><em>Simulated analog front-end magnitude and phase response.</em></p>
+
+                            <h3 style="margin-top: 1.5rem;">Hardware Assembly</h3>
+                            <p>
+                                I hand-assembled the motherboard using SMD soldering. The completed platform combines the input conditioning circuits, supply regulator, digital readout circuitry, and the wire-bonded daughterboard for testing the fabricated die.
+                            </p>
+
+                            <div class="modal-image-container">
+                                <img src="assets/images/SAR ADC/assembled_test_pcb.png" alt="Assembled evaluation motherboard with the COB daughterboard installed." loading="lazy">
+                            </div>
+                            <p style="font-size: 0.85em; text-align: center; margin-top: 0.4rem;"><em>Assembled evaluation motherboard with the COB daughterboard installed.</em></p>
+
+                            <h3 style="margin-top: 1.5rem;">Post-Silicon Characterization</h3>
+                            <p>
+                                My teammate and I characterized core 1 at room temperature with 1 V core and digital supplies and a 2.5 V ESD supply. Waveform generators supplied the stimulus and clock, an oscilloscope verified waveforms, and a logic analyzer acquired the nine output bits and EOC signal. Python scripts using PyVISA/SCPI and PyDSView supported instrument control, automated sweeps, and digital capture for conversion-code reconstruction and analysis.
+                            </p>
+
+                            <div class="modal-image-container">
+                                <img src="assets/images/SAR ADC/measurement_setup.png" alt="Bench setup for silicon characterization." loading="lazy">
+                            </div>
+                            <p style="font-size: 0.85em; text-align: center; margin-top: 0.4rem;"><em>Bench setup for silicon characterization.</em></p>
+
+                            <p>
+                                Testing included FFT-based dynamic measurements at 2 kHz and 250 kHz inputs with an 8 MS/s sampling rate, input-frequency sweeps from 1 to 100 kHz, static INL/DNL evaluation, and power measurements over sampling clocks from 1 kHz to 10 MHz.
+                            </p>
+
+                            <h3 style="margin-top: 1.5rem;">Measured Silicon Performance</h3>
+                            <p>
+                                At 8 MS/s, the fabricated ADC produced the following dynamic results:
+                            </p>
+
+                            <div style="overflow-x: auto; margin: 1rem 0;">
+                                <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95em;">
+                                    <thead><tr style="border-bottom: 1px solid currentColor;"><th scope="col" style="padding: 0.45rem;">Metric</th><th scope="col" style="padding: 0.45rem;">2 kHz input</th><th scope="col" style="padding: 0.45rem;">250 kHz input</th></tr></thead>
+                                    <tbody>
+                                        <tr><th scope="row" style="padding: 0.45rem;">SNR</th><td style="padding: 0.45rem;">48.73 dB</td><td style="padding: 0.45rem;">49.72 dB</td></tr>
+                                        <tr><th scope="row" style="padding: 0.45rem;">SNDR</th><td style="padding: 0.45rem;">45.95 dB</td><td style="padding: 0.45rem;">45.87 dB</td></tr>
+                                        <tr><th scope="row" style="padding: 0.45rem;">SFDR</th><td style="padding: 0.45rem;">49.23 dBc</td><td style="padding: 0.45rem;">48.65 dBc</td></tr>
+                                        <tr><th scope="row" style="padding: 0.45rem;">THD</th><td style="padding: 0.45rem;">0.3467%</td><td style="padding: 0.45rem;">0.3898%</td></tr>
+                                        <tr><th scope="row" style="padding: 0.45rem;">ENOB</th><td style="padding: 0.45rem;">7.34 bits</td><td style="padding: 0.45rem;">7.33 bits</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="modal-image-container">
+                                <img src="assets/images/SAR ADC/measured_spectrum_2khz.png" alt="Measured FFT spectrum at 2 kHz input and 8 MS/s." loading="lazy">
+                            </div>
+                            <p style="font-size: 0.85em; text-align: center; margin-top: 0.4rem;"><em>Measured FFT spectrum at 2 kHz input and 8 MS/s.</em></p>
+
+                            <div class="modal-image-container">
+                                <img src="assets/images/SAR ADC/measured_spectrum_250khz.png" alt="Measured FFT spectrum at 250 kHz input and 8 MS/s." loading="lazy">
+                            </div>
+                            <p style="font-size: 0.85em; text-align: center; margin-top: 0.4rem;"><em>Measured FFT spectrum at 250 kHz input and 8 MS/s.</em></p>
+
+                            <div class="modal-image-container">
+                                <img src="assets/images/SAR ADC/metrics_vs_frequency.png" alt="Dynamic performance across the 1–100 kHz input-frequency sweep." loading="lazy">
+                            </div>
+                            <p style="font-size: 0.85em; text-align: center; margin-top: 0.4rem;"><em>Dynamic performance across the 1–100 kHz input-frequency sweep.</em></p>
+
+                            <ul style="margin: 0.5rem 0 1rem 1.2rem; line-height: 2;">
+                                <li><strong>INL:</strong> −2.20 to +2.78 LSB</li>
+                                <li><strong>DNL:</strong> −1.00 to +2.68 LSB</li>
+                                <li><strong>Missing codes:</strong> 19, 469, 471, 490</li>
+                                <li><strong>Measured power:</strong> 201.62 µW at 8 MS/s; 242.49 µW at a 10 MHz sampling clock.</li>
+                            </ul>
+
+                            <div class="modal-image-container">
+                                <img src="assets/images/SAR ADC/INL_DNL.png" alt="Measured integral and differential nonlinearity." loading="lazy">
+                            </div>
+                            <p style="font-size: 0.85em; text-align: center; margin-top: 0.4rem;"><em>Measured integral and differential nonlinearity.</em></p>
+
+                            <div class="modal-image-container">
+                                <img src="assets/images/SAR ADC/power_vs_sampling_frequency.png" alt="Measured power versus sampling frequency." loading="lazy">
+                            </div>
+                            <p style="font-size: 0.85em; text-align: center; margin-top: 0.4rem;"><em>Measured power versus sampling frequency.</em></p>
+
+                            <p>
+                                Compared with the reported post-layout results, the 2 kHz bench measurement was lower by 4.55 dB in SNDR and 10.27 dB in SFDR. The missing codes also reveal a static-linearity limitation. Simulation and measurement conditions were not fully matched, so the differences do not establish a specific root cause.
+                            </p>
+
+                            <h3 style="margin-top: 1.5rem;">Datasheet &amp; Documentation</h3>
+                            <p>
+                                I contributed to the final device datasheet, documenting architecture, pin mapping, and measured performance. The complete design documentation, PCB files, and characterization plots are available in the <a href="https://github.com/NickJiEE/9-bit-SAR-ADC" target="_blank" rel="noopener noreferrer">GitHub repository</a>. View the <a href="https://github.com/NickJiEE/9-bit-SAR-ADC/blob/main/SAR9_datasheet.pdf" target="_blank" rel="noopener noreferrer">SAR9 datasheet (PDF)</a> for detailed specifications.
+                            </p>
+
                         </article>
 <section class="next-project shell">
 <p class="eyebrow">NEXT PROJECT</p><a href="project-3-level-buck-converter.html">3-Level Buck Converter ↗</a>
